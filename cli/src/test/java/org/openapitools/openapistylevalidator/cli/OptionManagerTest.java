@@ -198,6 +198,30 @@ class OptionManagerTest {
     }
     /* end - tests for issue #367 */
 
+    @Test
+    void shouldRejectInvalidPathParamNamingConvention() throws Exception {
+        CommandLine options = withOptions("invalidPathParamNamingConvention");
+        IllegalArgumentException error = Assertions.assertThrows(
+                IllegalArgumentException.class, () -> subject.getOptionalValidatorParametersOrDefault(options));
+        Assertions.assertEquals("Invalid pathParamNamingConvention", error.getMessage());
+    }
+
+    @Test
+    void shouldRejectInvalidQueryParamNamingConvention() throws Exception {
+        CommandLine options = withOptions("invalidQueryParamNamingConvention");
+        IllegalArgumentException error = Assertions.assertThrows(
+                IllegalArgumentException.class, () -> subject.getOptionalValidatorParametersOrDefault(options));
+        Assertions.assertEquals("Invalid queryParamNamingConvention", error.getMessage());
+    }
+
+    @Test
+    void shouldRejectInvalidCookieParamNamingConvention() throws Exception {
+        CommandLine options = withOptions("invalidCookieParamNamingConvention");
+        IllegalArgumentException error = Assertions.assertThrows(
+                IllegalArgumentException.class, () -> subject.getOptionalValidatorParametersOrDefault(options));
+        Assertions.assertEquals("Invalid cookieParamNamingConvention", error.getMessage());
+    }
+
     private CommandLine withOptions(String fileName) throws Exception {
         DefaultParser parser = new DefaultParser();
         Options options = subject.getOptions();
