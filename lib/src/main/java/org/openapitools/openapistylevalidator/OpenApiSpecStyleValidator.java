@@ -217,7 +217,7 @@ public class OpenApiSpecStyleValidator {
                                 for (Parameter opParam : op.getParameters()) {
                                     boolean shouldValidate;
                                     if (opParam.getIn() == Parameter.In.HEADER
-                                            && opParam.getName().startsWith("X-")) {
+                                            && opParam.getName().regionMatches(true, 0, "X-", 0, 2)) {
                                         shouldValidate = !parameters.isIgnoreHeaderXNaming();
                                     } else {
                                         shouldValidate = true;
