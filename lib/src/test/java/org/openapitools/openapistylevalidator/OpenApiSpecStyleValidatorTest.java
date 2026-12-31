@@ -331,6 +331,42 @@ class OpenApiSpecStyleValidatorTest {
     }
 
     @Test
+    void shouldStillValidateQueryParametersStartingWithXDash() {
+        OpenAPI openAPI = createValidOpenAPI();
+        openAPI.getPaths()
+                .getPathItem("/ping")
+                .getGET()
+                .addParameter(OASFactory.createParameter().in(In.QUERY).name("x-request-id"));
+
+        List<StyleError> errors = new OpenApiSpecStyleValidator(openAPI).validate(new ValidatorParameters());
+        assertEquals(1, errors.size());
+        assertEquals(
+                "*ERROR* in path GET /ping 'x-request-id' -> query parameter should be in camelCase",
+                errors.get(0).toString());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"X-Request-Id", "x-request-id"})
+    void shouldIgnoreXHeadersRegardlessOfCaseUnlessDisabled(String name) {
+        OpenAPI openAPI = createValidOpenAPI();
+        openAPI.getPaths()
+                .getPathItem("/ping")
+                .getGET()
+                .addParameter(OASFactory.createParameter().in(In.HEADER).name(name));
+
+        ValidatorParameters parameters = new ValidatorParameters();
+        assertEquals(
+                0, new OpenApiSpecStyleValidator(openAPI).validate(parameters).size());
+
+        parameters.setIgnoreHeaderXNaming(false);
+        List<StyleError> errors = new OpenApiSpecStyleValidator(openAPI).validate(parameters);
+        assertEquals(1, errors.size());
+        assertEquals(
+                "*ERROR* in path GET /ping '" + name + "' -> header should be in UNDERSCORE_UPPER_CASE",
+                errors.get(0).toString());
+    }
+
+    @Test
     void shouldReportSchemaNamingConventionError() {
         OpenAPI openAPI = createValidOpenAPI();
 
