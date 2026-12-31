@@ -138,6 +138,11 @@ public class OpenApiSpecStyleValidator {
 
     private void validateModels() {
         if (openAPI.getComponents() != null && openAPI.getComponents().getSchemas() != null) {
+            if (parameters.isValidateDataTypeFormat()) {
+                openAPI.getComponents()
+                        .getSchemas()
+                        .forEach(new DataTypeFormatValidator(parameters, errorAggregator)::validate);
+            }
             openAPI.getComponents().getSchemas().forEach((modelName, model) -> {
                 validateModelProperties(modelName, model);
                 validateModelRequiredProperties(modelName, model);

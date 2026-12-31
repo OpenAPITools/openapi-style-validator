@@ -13,6 +13,7 @@ import org.openapitools.openapistylevalidator.ValidatorParameters;
 import org.openapitools.openapistylevalidator.ValidatorParameters.NamingConvention;
 import org.openapitools.openapistylevalidator.styleerror.StyleError;
 
+import java.util.Collections;
 import java.util.List;
 
 public class OpenAPIStyleValidatorTask extends DefaultTask {
@@ -32,6 +33,10 @@ public class OpenAPIStyleValidatorTask extends DefaultTask {
     private boolean validateModelPropertiesDescription = true;
     private boolean validateModelRequiredProperties = true;
     private boolean validateModelNoLocalDef = true;
+
+    private boolean validateDataTypeFormat;
+    private List<String> customDataTypeFormats = Collections.emptyList();
+    private List<String> forbiddenDataTypeFormats = Collections.emptyList();
 
     private boolean validateNaming = true;
     private boolean ignoreHeaderXNaming = true;
@@ -137,6 +142,21 @@ public class OpenAPIStyleValidatorTask extends DefaultTask {
         this.validateModelNoLocalDef = validateModelNoLocalDef;
     }
 
+    @Option(option = ValidatorParameters.VALIDATE_DATA_TYPE_FORMAT, description = "Check format names in component schemas")
+    public void setValidateDataTypeFormat(boolean validateDataTypeFormat) {
+        this.validateDataTypeFormat = validateDataTypeFormat;
+    }
+
+    @Option(option = ValidatorParameters.CUSTOM_DATA_TYPE_FORMATS, description = "Additional format names to allow")
+    public void setCustomDataTypeFormats(List<String> customDataTypeFormats) {
+        this.customDataTypeFormats = customDataTypeFormats;
+    }
+
+    @Option(option = ValidatorParameters.FORBIDDEN_DATA_TYPE_FORMATS, description = "Format names to reject, including standard formats")
+    public void setForbiddenDataTypeFormats(List<String> forbiddenDataTypeFormats) {
+        this.forbiddenDataTypeFormats = forbiddenDataTypeFormats;
+    }
+
     @Option(option = ValidatorParameters.VALIDATE_NAMING, description = "Ensures the names follow a given naming convention")
     public void setValidateNaming(boolean validateNaming) {
         this.validateNaming = validateNaming;
@@ -205,6 +225,9 @@ public class OpenAPIStyleValidatorTask extends DefaultTask {
         parameters.setValidateModelPropertiesDescription(validateModelPropertiesDescription);
         parameters.setValidateModelRequiredProperties(validateModelRequiredProperties);
         parameters.setValidateModelNoLocalDef(validateModelNoLocalDef);
+        parameters.setValidateDataTypeFormat(validateDataTypeFormat);
+        parameters.setCustomDataTypeFormats(customDataTypeFormats);
+        parameters.setForbiddenDataTypeFormats(forbiddenDataTypeFormats);
         parameters.setValidateNaming(validateNaming);
         parameters.setIgnoreHeaderXNaming(ignoreHeaderXNaming);
         parameters.setPathNamingConvention(pathNamingConvention);

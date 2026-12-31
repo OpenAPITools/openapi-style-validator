@@ -25,6 +25,7 @@
           <validateModelPropertiesDescription>true</validateModelPropertiesDescription>
           <validateModelRequiredProperties>true</validateModelRequiredProperties>
           <validateModelNoLocalDef>true</validateModelNoLocalDef>
+          <validateDataTypeFormat>false</validateDataTypeFormat>
           <validateNaming>true</validateNaming>
           <ignoreHeaderXNaming>true</ignoreHeaderXNaming>
           <pathNamingConvention>HyphenCase</pathNamingConvention>

@@ -1,0 +1,5 @@
+{
+    "validateDataTypeFormat": true,
+    "customDataTypeFormats": ["my-date-time"],
+    "forbiddenDataTypeFormats": ["date-time"]
+}

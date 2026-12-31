@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: Data type formats
+  version: '1.0'
+  description: Example of a project-specific date format
+  contact:
+    name: Maintainer
+  license:
+    name: MIT
+paths: {}
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        birthDateTime:
+          type: string
+          format: my-date-time
+          description: Date of birth
+          example: '01/02/2003'
+        created:
+          type: string
+          format: date-time
+          description: Time of creation
+          example: '2024-01-02T00:00:00Z'

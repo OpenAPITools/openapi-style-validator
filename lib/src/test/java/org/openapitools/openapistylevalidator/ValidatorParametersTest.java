@@ -28,6 +28,9 @@ class ValidatorParametersTest {
                 () -> assertTrue(parameters.isValidateModelPropertiesDescription()),
                 () -> assertTrue(parameters.isValidateModelRequiredProperties()),
                 () -> assertTrue(parameters.isValidateModelNoLocalDef()),
+                () -> assertFalse(parameters.isValidateDataTypeFormat()),
+                () -> assertTrue(parameters.getCustomDataTypeFormats().isEmpty()),
+                () -> assertTrue(parameters.getForbiddenDataTypeFormats().isEmpty()),
                 () -> assertTrue(parameters.isValidateNaming()),
                 () -> assertTrue(parameters.isIgnoreHeaderXNaming()),
                 () -> assertEquals(
@@ -48,6 +51,13 @@ class ValidatorParametersTest {
                         ValidatorParameters.NamingConvention.CamelCase, parameters.getPathParamNamingConvention()),
                 () -> assertEquals(
                         ValidatorParameters.NamingConvention.CamelCase, parameters.getCookieParamNamingConvention()));
+    }
+
+    @Test
+    void nullFormatListsUseTheEmptyDefaults() {
+        parameters.setCustomDataTypeFormats(null).setForbiddenDataTypeFormats(null);
+        assertTrue(parameters.getCustomDataTypeFormats().isEmpty());
+        assertTrue(parameters.getForbiddenDataTypeFormats().isEmpty());
     }
 
     @Test

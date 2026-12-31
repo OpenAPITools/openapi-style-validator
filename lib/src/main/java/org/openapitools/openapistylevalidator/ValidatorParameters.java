@@ -20,6 +20,10 @@ public class ValidatorParameters {
     public static final String VALIDATE_MODEL_REQUIRED_PROPERTIES = "validateModelRequiredProperties";
     public static final String VALIDATE_MODEL_NO_LOCAL_DEF = "validateModelNoLocalDef";
 
+    public static final String VALIDATE_DATA_TYPE_FORMAT = "validateDataTypeFormat";
+    public static final String CUSTOM_DATA_TYPE_FORMATS = "customDataTypeFormats";
+    public static final String FORBIDDEN_DATA_TYPE_FORMATS = "forbiddenDataTypeFormats";
+
     public static final String VALIDATE_NAMING = "validateNaming";
     public static final String IGNORE_HEADER_X_NAMING = "ignoreHeaderXNaming";
     public static final String PATH_NAMING_CONVENTION = "pathNamingConvention";
@@ -68,6 +72,10 @@ public class ValidatorParameters {
     private boolean validateModelPropertiesDescription = true;
     private boolean validateModelRequiredProperties = true;
     private boolean validateModelNoLocalDef = true;
+
+    private boolean validateDataTypeFormat;
+    private Set<String> customDataTypeFormats = Collections.emptySet();
+    private Set<String> forbiddenDataTypeFormats = Collections.emptySet();
 
     private boolean validateNaming = true;
     private boolean ignoreHeaderXNaming = true;
@@ -288,6 +296,37 @@ public class ValidatorParameters {
         return this;
     }
 
+    public boolean isValidateDataTypeFormat() {
+        return validateDataTypeFormat;
+    }
+
+    public ValidatorParameters setValidateDataTypeFormat(boolean validateDataTypeFormat) {
+        this.validateDataTypeFormat = validateDataTypeFormat;
+        return this;
+    }
+
+    public Set<String> getCustomDataTypeFormats() {
+        return customDataTypeFormats;
+    }
+
+    public ValidatorParameters setCustomDataTypeFormats(List<String> formats) {
+        customDataTypeFormats = formatNames(formats);
+        return this;
+    }
+
+    public Set<String> getForbiddenDataTypeFormats() {
+        return forbiddenDataTypeFormats;
+    }
+
+    public ValidatorParameters setForbiddenDataTypeFormats(List<String> formats) {
+        forbiddenDataTypeFormats = formatNames(formats);
+        return this;
+    }
+
+    private static Set<String> formatNames(List<String> formats) {
+        return formats == null ? Collections.emptySet() : Collections.unmodifiableSet(new HashSet<>(formats));
+    }
+
     public boolean isValidateNaming() {
         return validateNaming;
     }
@@ -328,6 +367,7 @@ public class ValidatorParameters {
                         + "validateModelPropertiesDescription=%s, "
                         + "validateModelRequiredProperties=%s, "
                         + "validateModelNoLocalDef=%s, "
+                        + "validateDataTypeFormat=%s, customDataTypeFormats=%s, forbiddenDataTypeFormats=%s, "
                         + "validateNaming=%s, "
                         + "ignoreHeaderXNaming=%s, "
                         + "pathNamingConvention=%s, "
@@ -351,6 +391,9 @@ public class ValidatorParameters {
                 validateModelPropertiesDescription,
                 validateModelRequiredProperties,
                 validateModelNoLocalDef,
+                validateDataTypeFormat,
+                customDataTypeFormats,
+                forbiddenDataTypeFormats,
                 validateNaming,
                 ignoreHeaderXNaming,
                 pathNamingConvention,

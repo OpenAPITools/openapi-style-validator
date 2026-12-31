@@ -31,6 +31,17 @@ public class IntegrationTest {
   }
 
   @Test
+  public void appliesDataTypeFormatConfiguration() throws Exception {
+    Path file = Paths.get("../cli/src/test/resources/formats.yaml").toAbsolutePath().normalize();
+    MavenExecutionResult result = maven.forProject(resources.getBasedir("testFormats"))
+        .execute("verify", "-Dit.inputFile=" + file);
+
+    result.assertLogText("Forbidden data type format 'date-time'")
+        .assertNoLogText("Unknown data type format 'my-date-time'")
+        .assertLogText("BUILD FAILURE");
+  }
+
+  @Test
   public void withEmptyPomShouldDisplaySixErrors() throws Exception {
     Path file = Paths.get("../cli/src/test/resources/ping.yaml");
     Assertions.assertTrue(Files.isRegularFile(file));

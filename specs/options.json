@@ -13,6 +13,9 @@
   "validateModelRequiredProperties": true,
   "validateModelNoLocalDef": true,
 
+  "validateDataTypeFormat": false,
+  "customDataTypeFormats": [],
+  "forbiddenDataTypeFormats": [],
   "validateNaming": true,
   "ignoreHeaderXNaming": true,
   "pathNamingConvention": "HyphenCase",

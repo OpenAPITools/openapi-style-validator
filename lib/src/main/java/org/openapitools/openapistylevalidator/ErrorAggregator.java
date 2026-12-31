@@ -52,6 +52,15 @@ class ErrorAggregator {
                 new ModelStyleError(field, "This field should be present and not empty", modelName, propertyName));
     }
 
+    void logInvalidDataTypeFormat(String model, String property, String description) {
+        if (property.isEmpty()) {
+            errorList.add(new GenericStyleError(
+                    StyleError.StyleCheckSection.Models, "model '" + model + "'", "format", description));
+        } else {
+            errorList.add(new ModelStyleError("format", description, model, property));
+        }
+    }
+
     void logMissingModelProperty(String modelName, String propertyName) {
         errorList.add(new ModelStyleError(
                 null, "This property should be present or removed from the list of required", modelName, propertyName));
