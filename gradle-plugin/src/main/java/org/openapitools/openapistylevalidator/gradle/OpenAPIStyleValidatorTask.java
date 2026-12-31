@@ -41,9 +41,9 @@ public class OpenAPIStyleValidatorTask extends DefaultTask {
     private NamingConvention schemaNamingConvention = NamingConvention.PascalCase;
     private NamingConvention propertyNamingConvention = NamingConvention.CamelCase;
     private NamingConvention enumNamingConvention = NamingConvention.AnyCase;
-    private NamingConvention queryParamNamingConvention = NamingConvention.CamelCase;
-    private NamingConvention pathParamNamingConvention = NamingConvention.CamelCase;
-    private NamingConvention cookieParamNamingConvention = NamingConvention.CamelCase;
+    private NamingConvention queryParamNamingConvention;
+    private NamingConvention pathParamNamingConvention;
+    private NamingConvention cookieParamNamingConvention;
 
     public OpenAPIStyleValidatorTask() {
         this.setGroup("Verification");
@@ -213,9 +213,15 @@ public class OpenAPIStyleValidatorTask extends DefaultTask {
         parameters.setSchemaNamingConvention(schemaNamingConvention);
         parameters.setPropertyNamingConvention(propertyNamingConvention);
         parameters.setEnumNamingConvention(enumNamingConvention);
-        parameters.setPathParamNamingConvention(pathParamNamingConvention);
-        parameters.setQueryParamNamingConvention(queryParamNamingConvention);
-        parameters.setCookieParamNamingConvention(cookieParamNamingConvention);
+        if (pathParamNamingConvention != null) {
+            parameters.setPathParamNamingConvention(pathParamNamingConvention);
+        }
+        if (queryParamNamingConvention != null) {
+            parameters.setQueryParamNamingConvention(queryParamNamingConvention);
+        }
+        if (cookieParamNamingConvention != null) {
+            parameters.setCookieParamNamingConvention(cookieParamNamingConvention);
+        }
         return parameters;
     }
 
