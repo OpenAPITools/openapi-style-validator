@@ -88,6 +88,20 @@ public class IntegrationTest {
         .assertLogText("BUILD FAILURE");
   }
 
+  @Test
+  public void parameterNamingConventionAppliesUnlessOverridden() throws Exception {
+    Path file = Paths.get("../cli/src/test/resources/some.yaml");
+    File basedir = resources.getBasedir("testCustom");
+    MavenExecutionResult result = maven.forProject(basedir)
+        .execute("verify", "-Dit.inputFile=" + file.normalize().toAbsolutePath(),
+            "-DparameterNamingConvention=HyphenCase", "-DpathParamNamingConvention=CamelCase");
+
+    result
+        .assertLogText("'some_id' -> path parameter should be in camelCase")
+        .assertLogText("'some_name' -> query parameter should be in hyphen-case")
+        .assertLogText("BUILD FAILURE");
+  }
+
   private void sixErrorsAssertions(MavenExecutionResult result) {
     result
             .assertLogText("Validating spec:")

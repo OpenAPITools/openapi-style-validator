@@ -80,14 +80,14 @@ public class OpenAPIStyleValidatorMojo extends AbstractMojo {
     @Parameter(property = ValidatorParameters.ENUM_NAMING_CONVENTION, defaultValue = "AnyCase")
     private NamingConvention enumNamingConvention = NamingConvention.AnyCase;
 
-    @Parameter(property = ValidatorParameters.PATH_PARAM_NAMING_CONVENTION, defaultValue = "CamelCase")
-    private NamingConvention pathParamNamingConvention = NamingConvention.CamelCase;
+    @Parameter(property = ValidatorParameters.PATH_PARAM_NAMING_CONVENTION)
+    private NamingConvention pathParamNamingConvention;
 
-    @Parameter(property = ValidatorParameters.QUERY_PARAM_NAMING_CONVENTION, defaultValue = "CamelCase")
-    private NamingConvention queryParamNamingConvention = NamingConvention.CamelCase;
+    @Parameter(property = ValidatorParameters.QUERY_PARAM_NAMING_CONVENTION)
+    private NamingConvention queryParamNamingConvention;
 
-    @Parameter(property = ValidatorParameters.COOKIE_PARAM_NAMING_CONVENTION, defaultValue = "CamelCase")
-    private NamingConvention cookieParamNamingConvention = NamingConvention.CamelCase;
+    @Parameter(property = ValidatorParameters.COOKIE_PARAM_NAMING_CONVENTION)
+    private NamingConvention cookieParamNamingConvention;
 
     @Override
     public void execute() throws MojoExecutionException {
@@ -137,9 +137,15 @@ public class OpenAPIStyleValidatorMojo extends AbstractMojo {
         parameters.setSchemaNamingConvention(schemaNamingConvention);
         parameters.setPropertyNamingConvention(propertyNamingConvention);
         parameters.setEnumNamingConvention(enumNamingConvention);
-        parameters.setPathParamNamingConvention(pathParamNamingConvention);
-        parameters.setQueryParamNamingConvention(queryParamNamingConvention);
-        parameters.setCookieParamNamingConvention(cookieParamNamingConvention);
+        if (pathParamNamingConvention != null) {
+            parameters.setPathParamNamingConvention(pathParamNamingConvention);
+        }
+        if (queryParamNamingConvention != null) {
+            parameters.setQueryParamNamingConvention(queryParamNamingConvention);
+        }
+        if (cookieParamNamingConvention != null) {
+            parameters.setCookieParamNamingConvention(cookieParamNamingConvention);
+        }
         return parameters;
     }
 }
