@@ -98,6 +98,9 @@ class OptionManager {
     private void validateNamingConventions(ValidatorParameters parameters) {
         validateNamingConvention("header", parameters.getHeaderNamingConvention());
         validateNamingConvention("parameter", parameters.getParameterNamingConvention());
+        validateNamingConvention("pathParam", parameters.getPathParamNamingConvention());
+        validateNamingConvention("queryParam", parameters.getQueryParamNamingConvention());
+        validateNamingConvention("cookieParam", parameters.getCookieParamNamingConvention());
         validateNamingConvention("path", parameters.getPathNamingConvention());
         validateNamingConvention("schema", parameters.getSchemaNamingConvention());
         validateNamingConvention("property", parameters.getPropertyNamingConvention());
@@ -106,7 +109,7 @@ class OptionManager {
 
     private void validateNamingConvention(String kind, ValidatorParameters.NamingConvention convention) {
         if (convention != null) return;
-        throw new IllegalArgumentException("Invalid " + kind.toLowerCase() + "NamingConvention");
+        throw new IllegalArgumentException("Invalid " + kind + "NamingConvention");
     }
 
     String getSource(CommandLine commandLine) {
