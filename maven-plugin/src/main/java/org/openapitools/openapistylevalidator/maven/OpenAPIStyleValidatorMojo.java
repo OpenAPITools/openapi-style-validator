@@ -1,5 +1,6 @@
 package org.openapitools.openapistylevalidator.maven;
 
+import java.util.Collections;
 import java.util.List;
 
 import org.apache.maven.plugin.AbstractMojo;
@@ -55,6 +56,15 @@ public class OpenAPIStyleValidatorMojo extends AbstractMojo {
 
     @Parameter(property = ValidatorParameters.VALIDATE_MODEL_NO_LOCAL_DEF, defaultValue = "true")
     private boolean validateModelNoLocalDef = true;
+
+    @Parameter(property = ValidatorParameters.VALIDATE_DATA_TYPE_FORMAT, defaultValue = "false")
+    private boolean validateDataTypeFormat;
+
+    @Parameter(property = ValidatorParameters.CUSTOM_DATA_TYPE_FORMATS)
+    private List<String> customDataTypeFormats = Collections.emptyList();
+
+    @Parameter(property = ValidatorParameters.FORBIDDEN_DATA_TYPE_FORMATS)
+    private List<String> forbiddenDataTypeFormats = Collections.emptyList();
 
     @Parameter(property = ValidatorParameters.VALIDATE_NAMING, defaultValue = "true")
     private boolean validateNaming = true;
@@ -129,6 +139,9 @@ public class OpenAPIStyleValidatorMojo extends AbstractMojo {
         parameters.setValidateModelPropertiesDescription(validateModelPropertiesDescription);
         parameters.setValidateModelRequiredProperties(validateModelRequiredProperties);
         parameters.setValidateModelNoLocalDef(validateModelNoLocalDef);
+        parameters.setValidateDataTypeFormat(validateDataTypeFormat);
+        parameters.setCustomDataTypeFormats(customDataTypeFormats);
+        parameters.setForbiddenDataTypeFormats(forbiddenDataTypeFormats);
         parameters.setValidateNaming(validateNaming);
         parameters.setIgnoreHeaderXNaming(ignoreHeaderXNaming);
         parameters.setPathNamingConvention(pathNamingConvention);

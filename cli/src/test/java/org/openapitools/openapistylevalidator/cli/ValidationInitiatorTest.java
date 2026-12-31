@@ -35,6 +35,19 @@ class ValidationInitiatorTest {
     @Nested
     @DisplayName("Method: validate")
     class Validate {
+        @Test
+        void appliesCustomAndForbiddenDataTypeFormats() throws ParseException {
+            commandLine = parser.parse(
+                    options,
+                    new String[] {"-s", "src/test/resources/formats.yaml", "-o", "src/test/resources/formats.json"});
+
+            List<StyleError> errors = validationInitiator.validate(optionManager, commandLine);
+            assertEquals(1, errors.size());
+            assertEquals(
+                    "*ERROR* in Model 'User', property 'created', field 'format' -> Forbidden data type format 'date-time'",
+                    errors.get(0).toString());
+        }
+
         @Nested
         class GivenNoOptionFileProvidedWithPingYaml {
             @BeforeEach

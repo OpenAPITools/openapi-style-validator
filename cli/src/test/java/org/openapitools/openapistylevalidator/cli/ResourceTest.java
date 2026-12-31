@@ -78,6 +78,21 @@ class ResourceTest {
                 + "true"
                 + NEXT_LINE
                 + PREFIX
+                + ValidatorParameters.VALIDATE_DATA_TYPE_FORMAT
+                + SEPARATOR
+                + "false"
+                + NEXT_LINE
+                + PREFIX
+                + ValidatorParameters.CUSTOM_DATA_TYPE_FORMATS
+                + SEPARATOR
+                + "[]"
+                + NEXT_LINE
+                + PREFIX
+                + ValidatorParameters.FORBIDDEN_DATA_TYPE_FORMATS
+                + SEPARATOR
+                + "[]"
+                + NEXT_LINE
+                + PREFIX
                 + ValidatorParameters.VALIDATE_NAMING
                 + SEPARATOR
                 + "true"

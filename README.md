@@ -51,6 +51,7 @@ Thanks to our sponsors for supporting this project!
 - All model properties must have examples
 - All model properties must have descriptions
 - All required properties must be listed among the properties
+- Optionally check data type format names in component schemas
 
 ### Naming convention
 - Enforce naming convention for paths, parameters (path, query and cookie), headers and properties
@@ -117,6 +118,9 @@ The options file is described in json (example in `specs/options.json`), and has
 |validateModelPropertiesDescription|boolean| `true`, `false`                                                                                                |`true`|Ensures that the properties of the Schemas have a description value defined|
 |validateModelRequiredProperties|boolean| `true`, `false`                                                                                                |`true`|Ensures that all required properties of the Schemas are listed among their properties|
 |validateModelNoLocalDef|boolean| `true`, `false`                                                                                                |`true`|Not implemented yet|
+|validateDataTypeFormat|boolean| `true`, `false` | `false` |Check [format names](#data-type-formats) in component schemas|
+|customDataTypeFormats|array| `["my-date-time"]` | `[]` |Additional format names to allow|
+|forbiddenDataTypeFormats|array| `["date-time"]` | `[]` |Format names to reject, including standard and custom formats|
 |validateNaming|boolean| `true`, `false`                                                                                                |`true`|Ensures the names follow a given naming convention|
 |ignoreHeaderXNaming|boolean| `true`, `false`                                                                                                |`true`|Exclude from validation header parameters starting with `x-`|
 |pathNamingConvention|string| `CamelCase`, `PascalCase`, `HyphenUpperCase`, `HyphenCase`, `UnderscoreCase`, `UnderscoreUpperCase`, `AnyCase` |`HyphenCase`|Naming convention for paths|
@@ -129,6 +133,28 @@ The options file is described in json (example in `specs/options.json`), and has
 |propertyNamingConvention|string| `CamelCase`, `PascalCase`, `HyphenUpperCase`, `HyphenCase`, `UnderscoreCase`, `UnderscoreUpperCase`, `AnyCase` |`CamelCase`|Naming convention for properties|
 |enumNamingConvention|string| `CamelCase`, `PascalCase`, `HyphenUpperCase`, `HyphenCase`, `UnderscoreCase`, `UnderscoreUpperCase`, `AnyCase` |`AnyCase`|Naming convention for enums|
 |allowedModelProperties|array| `["_links", "_embedded"]`|`[]`|An array of property names that are authorized even if they do not match to the "propertyNamingConvention"|
+
+#### Data type formats
+
+Enable `validateDataTypeFormat` to check the `format` names used in `components.schemas`, including nested properties, array items, map values and composed schemas.
+The rule checks each referenced component at its definition. Schemas without a `format` pass.
+It checks names only. It does not check example values or the pairing of a format with a particular type.
+
+The rule accepts the names in the [OpenAPI 3.0.3 data types table](https://spec.openapis.org/oas/v3.0.3.html#data-types)
+(`int32`, `int64`, `float`, `double`, `byte`, `binary`, `date`, `date-time`, `password`) and any names in `customDataTypeFormats`.
+Matching is case-sensitive. A name in `forbiddenDataTypeFormats` always fails.
+
+For example, this options file allows `my-date-time` and rejects `date-time`.
+
+```json
+{
+  "validateDataTypeFormat": true,
+  "customDataTypeFormats": ["my-date-time"],
+  "forbiddenDataTypeFormats": ["date-time"]
+}
+```
+
+Gradle uses the same option names and lists. See the [Maven configuration](maven-plugin/src/test/resources/projects/testFormats/pom.xml) for the equivalent XML.
 
 #### Parameter Naming Convention hierarchy
 
