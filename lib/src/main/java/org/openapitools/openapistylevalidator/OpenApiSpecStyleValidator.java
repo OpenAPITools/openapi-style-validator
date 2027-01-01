@@ -42,8 +42,7 @@ public class OpenApiSpecStyleValidator {
     private void validateStructure() {
         boolean hasNoPaths = openAPI.getPaths() == null;
         boolean hasNoComponents = openAPI.getComponents() == null;
-        boolean hasNoWebhooks = getWebhooks(openAPI) == null;
-        if (hasNoPaths && hasNoComponents && hasNoWebhooks) {
+        if (hasNoPaths && hasNoComponents && getWebhooks(openAPI) == null) {
             errorAggregator.logMissingPathsComponentsOrWebhooks();
         }
     }
